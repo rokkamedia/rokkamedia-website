@@ -3159,10 +3159,7 @@ form.addEventListener("submit", async event => {
     if (!response.ok || result.success !== true) throw new Error("Submission failed");
     if (window.rmTrack) window.rmTrack("Lead");
     form.reset();
-    message.className = "form-message success";
-    const heading = document.createElement("strong");
-    heading.textContent = "You're one step closer.";
-    message.append(heading, document.createElement("br"), document.createTextNode("Thanks for reaching out to Rokka Media! Your enquiry has been received. We'll be in touch soon to discuss how we can bring your vision to life."));
+    window.location.replace("/thank-you.html");
   } catch (error) {
     message.className = "form-message error";
     message.textContent = "We couldn't confirm your enquiry was sent. Please try again or contact us on WhatsApp.";
